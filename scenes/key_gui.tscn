@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://b86b7d544bt1s"]
+
+[ext_resource type="Script" uid="uid://d4h3b2gewat6g" path="res://scripts/KeyGui.cs" id="1_7ela6"]
+[ext_resource type="Texture2D" uid="uid://bvbttjsge5atf" path="res://assets jeu 1/PNG/Items/keyRed.png" id="1_odfni"]
+[ext_resource type="FontFile" uid="uid://b7ulaim5pul4u" path="res://Fonts/Kenney Mini Square.ttf" id="2_eouwn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7ela6"]
+font = ExtResource("2_eouwn")
+font_size = 35
+
+[node name="KeyGui" type="CanvasLayer"]
+script = ExtResource("1_7ela6")
+labelPath = NodePath("Label")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = 100.0
+offset_top = 11.0
+offset_right = 140.0
+offset_bottom = 51.0
+size_flags_horizontal = 0
+texture = ExtResource("1_odfni")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="."]
+offset_left = 154.0
+offset_top = 11.0
+offset_right = 194.0
+offset_bottom = 55.0
+text = "0"
+label_settings = SubResource("LabelSettings_7ela6")

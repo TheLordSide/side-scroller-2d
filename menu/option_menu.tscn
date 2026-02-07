@@ -1,0 +1,153 @@
+[gd_scene load_steps=5 format=3 uid="uid://bt74anlki55f"]
+
+[ext_resource type="Script" uid="uid://8yru88o2on51" path="res://scripts/OptionMenu.cs" id="1_sde0l"]
+[ext_resource type="Texture2D" uid="uid://wa8btfgr7j8v" path="res://assets jeu 1/PNG/Backgrounds/set1_background.png" id="2_pnumv"]
+[ext_resource type="FontFile" uid="uid://dr5ilc2w64sfw" path="res://Fonts/Kenney Pixel Square.ttf" id="3_oy8ar"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_70tpl"]
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="option_menu" type="CanvasLayer"]
+script = ExtResource("1_sde0l")
+master_slider = NodePath("TextureRect/VBoxContainer/master_slider")
+music_slider = NodePath("TextureRect/VBoxContainer/music_slider")
+sfx_slider = NodePath("TextureRect/VBoxContainer/sfx_slider")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_pnumv")
+
+[node name="Label" type="Label" parent="TextureRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -309.5
+offset_right = 150.0
+offset_bottom = -186.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0.02745098, 0.02745098, 0.02745098, 1)
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("3_oy8ar")
+theme_override_font_sizes/font_size = 40
+text = "options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -242.5
+offset_top = -185.0
+offset_right = 242.5
+offset_bottom = 185.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 23
+
+[node name="master_label" type="Label" parent="TextureRect/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0.02745098, 0.02745098, 0.02745098, 1)
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("3_oy8ar")
+theme_override_font_sizes/font_size = 30
+text = "Master Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="master_slider" type="HSlider" parent="TextureRect/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="music_label" type="Label" parent="TextureRect/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0.02745098, 0.02745098, 0.02745098, 1)
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("3_oy8ar")
+theme_override_font_sizes/font_size = 30
+text = "music  Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="music_slider" type="HSlider" parent="TextureRect/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="sfx_label" type="Label" parent="TextureRect/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0.02745098, 0.02745098, 0.02745098, 1)
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("3_oy8ar")
+theme_override_font_sizes/font_size = 30
+text = "sfx  Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="sfx_slider" type="HSlider" parent="TextureRect/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TextureRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -370.5
+offset_top = 191.125
+offset_right = 370.5
+offset_bottom = 272.875
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="btnretour" type="Button" parent="TextureRect/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("3_oy8ar")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_70tpl")
+text = "retour
+"
+
+[node name="btndefaut" type="Button" parent="TextureRect/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("3_oy8ar")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_70tpl")
+text = "DEFAUT"
+
+[node name="btnappliquer" type="Button" parent="TextureRect/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("3_oy8ar")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_70tpl")
+text = "APPLIQUER"
+
+[connection signal="pressed" from="TextureRect/HBoxContainer/btnretour" to="." method="_on_btnretour_pressed"]
+[connection signal="pressed" from="TextureRect/HBoxContainer/btndefaut" to="." method="_on_btndefaut_pressed"]
+[connection signal="pressed" from="TextureRect/HBoxContainer/btnappliquer" to="." method="_on_btnappliquer_pressed"]

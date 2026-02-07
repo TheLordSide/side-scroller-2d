@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bjdur4t2ols5"]
+
+[ext_resource type="PackedScene" uid="uid://cipfxcvk1w05m" path="res://scenes/gui.tscn" id="1_8lejs"]
+[ext_resource type="PackedScene" uid="uid://b86b7d544bt1s" path="res://scenes/key_gui.tscn" id="2_787fc"]
+
+[node name="Camera2D" type="Camera2D"]
+
+[node name="GUI" parent="." instance=ExtResource("1_8lejs")]
+
+[node name="KeyGui" parent="." instance=ExtResource("2_787fc")]

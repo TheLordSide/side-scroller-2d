@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://ckuionkfibkpa"]
+
+[ext_resource type="Texture2D" uid="uid://1v7ldypf6aep" path="res://assets jeu 1/PNG/Items/redJewel.png" id="1_xmr08"]
+[ext_resource type="Script" uid="uid://ckmn5f2onavej" path="res://scripts/RedJewel.cs" id="2_fso84"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xmr08"]
+radius = 13.0
+
+[node name="Redjewel" type="Sprite2D"]
+texture = ExtResource("1_xmr08")
+script = ExtResource("2_fso84")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_xmr08")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

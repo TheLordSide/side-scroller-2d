@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://cipfxcvk1w05m"]
+
+[ext_resource type="Texture2D" uid="uid://1v7ldypf6aep" path="res://assets jeu 1/PNG/Items/redJewel.png" id="1_efmwq"]
+[ext_resource type="Script" uid="uid://wri384mpp6kw" path="res://scripts/Gui.cs" id="1_ynd5l"]
+[ext_resource type="FontFile" uid="uid://b7ulaim5pul4u" path="res://Fonts/Kenney Mini Square.ttf" id="2_mfius"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ynd5l"]
+font = ExtResource("2_mfius")
+font_size = 35
+
+[node name="GUI" type="CanvasLayer"]
+script = ExtResource("1_ynd5l")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+texture_filter = 1
+offset_left = 11.0
+offset_top = 11.0
+offset_right = 54.636364
+offset_bottom = 51.0
+texture = ExtResource("1_efmwq")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="."]
+offset_left = 65.0
+offset_top = 11.0
+offset_right = 122.0
+offset_bottom = 55.0
+text = "0"
+label_settings = SubResource("LabelSettings_ynd5l")

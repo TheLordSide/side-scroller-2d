@@ -1,0 +1,71 @@
+[gd_scene load_steps=10 format=3 uid="uid://b2bdc0tcfgtbh"]
+
+[ext_resource type="Texture2D" uid="uid://c6li11d3lq467" path="res://assets jeu 1/PNG/Players/Player Blue/playerBlue_stand.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://txqkv4o5qd4t" path="res://scripts/PlayerScript.cs" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://buu2elda3viba" path="res://assets jeu 1/PNG/Players/Player Blue/playerBlue_dead.png" id="2_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://c1rw2ajqkx2qp" path="res://assets jeu 1/PNG/Players/Player Blue/playerBlue_walk1.png" id="3_dqkch"]
+[ext_resource type="Texture2D" uid="uid://rqxxcai4f6yw" path="res://assets jeu 1/PNG/Players/Player Blue/playerBlue_walk2.png" id="4_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://w0hxirtogf25" path="res://assets jeu 1/PNG/Players/Player Blue/playerBlue_hit.png" id="5_fjrip"]
+[ext_resource type="Texture2D" uid="uid://d152c0pti5cfy" path="res://assets jeu 1/PNG/Players/Player Blue/playerBlue_walk3.png" id="7_fjrip"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2els"]
+radius = 23.0
+height = 56.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3vyb7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tuyoq")
+}],
+"loop": true,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_3vyb7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_dqkch")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_fjrip")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_dqkch")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qlg0r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_fjrip")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[node name="player" type="CharacterBody2D"]
+texture_filter = 1
+script = ExtResource("1_g2els")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CapsuleShape2D_g2els")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_3vyb7")
+animation = &"walk"
+frame_progress = 0.7962129

@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://c14h2gwtbwtf"]
+
+[ext_resource type="Texture2D" uid="uid://bkn5d8t12kxwh" path="res://assets jeu 1/PNG/Enemies/enemySpikey_1.png" id="1_8hl5w"]
+[ext_resource type="Script" uid="uid://dsg83qvoqubig" path="res://scripts/MovingEnemy.cs" id="1_uokfc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uokfc"]
+size = Vector2(33, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8hl5w"]
+size = Vector2(27, 16.5)
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_uokfc")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 9.5)
+shape = SubResource("RectangleShape2D_uokfc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 1)
+texture = ExtResource("1_8hl5w")
+
+[node name="Area2D" type="Area2D" parent="Sprite2D"]
+position = Vector2(-16.225319, 0.8158169)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D"]
+position = Vector2(16.225319, -13.565817)
+shape = SubResource("RectangleShape2D_8hl5w")
+
+[connection signal="body_entered" from="Sprite2D/Area2D" to="." method="_on_area_2d_body_entered"]
